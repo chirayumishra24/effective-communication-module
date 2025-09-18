@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Art of Effective Communication — Interactive Lesson</title>
+  <meta name="description" content="Interactive lesson module for 'The Art of Effective Communication' — quiz, accordions, images, video, audio, and progress tracking."/>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Progress indicator (floating vertical) -->
+  <div class="progress-wrap" aria-hidden="true" title="Lesson progress">
+    <div class="progress-bar" id="progressBar" style="height:6%"></div>
+  </div>
+
+  <main class="module" id="module" role="main" aria-labelledby="lessonTitle">
+    <section class="hero" aria-label="Lesson header">
+      <div>
+        <h1 id="lessonTitle" class="lesson-title">The Art of Effective Communication</h1>
+        <div class="meta">Interactive lesson • Estimated read time: 6–8 minutes</div>
+        <p class="lead">Communication shapes relationships, careers, and decisions. In this module we focus on clarity, empathy, and structure — practical skills you can use today.</p>
+
+        <div class="text-block">
+          <p><strong>Why communication matters:</strong> Effective communication reduces friction and misunderstanding. It aligns teams, builds trust, and moves work forward. Whether you’re giving feedback, pitching an idea, or listening — your choices in tone, timing, and clarity matter.</p>
+          <p><strong>Core principles:</strong> Be clear about intent, be concise, and respect the other person's perspective. Structure your message so that the main idea appears first, followed by supporting points. This approach prevents cognitive overload and makes your message memorable.</p>
+          <p><strong>Listening is active:</strong> Great communicators listen more than they speak. Active listening involves asking clarifying questions, reflecting feelings back, and resisting the impulse to interrupt. This builds psychological safety and uncovers the true needs behind words.</p>
+          <p><strong>Non-verbal cues:</strong> Body language, facial expression, and tone reinforce or contradict spoken words. Be mindful of alignment between the verbal and non-verbal channels — it’s often the mismatch that creates confusion.</p>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn" id="showTakeawaysBtn" aria-expanded="false">Show Key Takeaways</button>
+          <button class="muted-btn" id="startQuizBtn">Jump to Quiz</button>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <div class="video-wrap card">
+  <!-- YouTube Embed -->
+            <div class="video-frame" id="ytContainer">
+                <iframe 
+                    id="ytVideo"
+                    src="https://www.youtube.com/embed/HAnw168huqA"
+                    title="Think Fast, Talk Smart: Communication Techniques"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Local fallback (hidden by default) -->
+            <div class="video-frame" id="fallbackContainer" style="display:none;">
+                <video id="fallbackVideo" controls>
+                <source src="videos/communication.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+                </video>
+                <div class="fallback-note">⚠️ YouTube unavailable — playing backup video</div>
+            </div>
+            </div>
+
+          <div style="margin-top:12px">
+            <div class="audio-row">
+              <audio id="audioClip" controls preload="none">
+                <source src="./audio/takeaway.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+                </audio>
+                <div class="note">🔊 Listen: “Effective communication reduces friction and builds trust...”</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="content" aria-label="Lesson content">
+      <div class="card gallery">
+        <figure class="img-card" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop" alt="Person communicating with expressive gestures">
+          <figcaption class="img-overlay">
+            <span class="img-badge">Non-Verbal</span>
+            Gestures & tone convey meaning beneath words.
+          </figcaption>
+        </figure>
+
+        <figure class="img-card" tabindex="0" aria-label="People listening in conference">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="People in conference listening attentively">
+            <figcaption class="img-overlay">
+                <span class="img-badge">Listening</span>
+                Attentive listening strengthens understanding.
+            </figcaption>
+        </figure>
+
+      </div>
+
+      <!-- Accordions -->
+      <div class="card accordion" id="accordions">
+        <div class="acc-item">
+          <button class="acc-btn" data-target="panel1" aria-expanded="false">
+            Verbal vs. Non-Verbal Communication <span class="acc-caret">▸</span>
+          </button>
+          <div id="panel1" class="acc-panel">
+            <p>Verbal communication is the words you choose; non-verbal includes facial expressions, posture, and tone. When these align, your message lands clearly. When they contradict, listeners trust the non-verbal signal more.</p>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" data-target="panel2" aria-expanded="false">
+            How to give actionable feedback <span class="acc-caret">▸</span>
+          </button>
+          <div id="panel2" class="acc-panel">
+            <p>Frame feedback with situation–behavior–impact. Start with the situation, describe the observable behavior, and explain the impact. Offer a suggestion or invite the other's view to co-create next steps.</p>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" data-target="panel3" aria-expanded="false">
+            Listening skills and barriers <span class="acc-caret">▸</span>
+          </button>
+          <div id="panel3" class="acc-panel">
+            <p>Common barriers include confirmation bias, planning your response while the other is speaking, and environmental distractions. Practice reflective summaries to ensure understanding.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Takeaways -->
+      <div class="card takeaways" id="takeaways">
+        <h3>Key Takeaways</h3>
+        <ul>
+          <li>Lead with your main idea, then support it — clarity first.</li>
+          <li>Listen actively: reflect, ask, and pause before reacting.</li>
+          <li>Match words with non-verbal cues to avoid mixed messages.</li>
+          <li>Use structure (SBI) for feedback to make it actionable.</li>
+        </ul>
+      </div>
+
+      <!-- Quiz -->
+      <div class="card quiz" id="quizSection">
+        <h3>Quick Quiz — Test your understanding</h3>
+
+        <div class="q-card" data-qid="1">
+          <div><strong>1. What should you state first when trying to be clear?</strong></div>
+          <div class="choices">
+            <button class="choice" data-answer="a">a) Supporting details</button>
+            <button class="choice" data-answer="b">b) The main idea</button>
+            <button class="choice" data-answer="c">c) Personal opinion</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="q-card" data-qid="2">
+          <div><strong>2. Active listening includes which of the following?</strong></div>
+          <div class="choices">
+            <button class="choice" data-answer="a">a) Interrupting quickly to clarify</button>
+            <button class="choice" data-answer="b">b) Summarizing what you heard</button>
+            <button class="choice" data-answer="c">c) Preparing your rebuttal while they speak</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="q-card" data-qid="3">
+          <div><strong>3. If verbal and non-verbal signals conflict, listeners tend to trust:</strong></div>
+          <div class="choices">
+            <button class="choice" data-answer="a">a) The verbal message</button>
+            <button class="choice" data-answer="b">b) The non-verbal cues</button>
+            <button class="choice" data-answer="c">c) Neither; they'll be confused</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:8px; align-items:center;">
+          <button class="btn" id="submitQuiz">Submit Answers</button>
+          <div id="quizScore">Score: —</div>
+        </div>
+      </div>
+
+      <div class="note card">Tip: Use the "Show Key Takeaways" button to reveal the most important points at any time.</div>
+    </section>
+  </main>
+
+  <script src="./scripts.js"></script>
+</body>
+</html>
